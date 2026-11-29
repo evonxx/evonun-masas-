@@ -8447,92 +8447,244 @@ body.in-hub-or-intro #game-canvas-container {
 }
 
 /* ===================================================
-   MOBİL & TABLET RESPONSIVE ENTEGRASYON (PWA HAZIR)
+   MOBİL YATAY (LANDSCAPE) ZORUNLULUĞU & TAM RESPONSIVE TASARIM
    =================================================== */
 html, body {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
 
-@media (max-width: 960px) {
-    .hub-fanned-cards {
-        gap: 8px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .hub-fan-card,
-    .fan-uno,
-    .fan-mono {
-        width: 138px !important;
-        padding: 8px 8px 14px !important;
-        transform: none !important;
-    }
-    .hub-fan-img {
-        width: 96px !important;
-        height: 96px !important;
-    }
-    .hub-centerpiece-banner {
-        padding: 12px 18px !important;
-        margin-top: 8px;
-    }
-    .hub-banner-title {
-        font-size: 26px !important;
-    }
-    .lobby-menu-grid {
-        grid-template-columns: 1fr !important;
-        gap: 10px !important;
-    }
-    .mono-side-panel,
-    .chess-side-panel {
-        width: 190px !important;
-        right: 8px !important;
-    }
-    .mono-bottom-dock {
-        padding: 10px 10px !important;
-        max-width: 98vw !important;
-    }
-    .mv-action-pill {
-        padding: 7px 10px !important;
-        font-size: 11.5px !important;
-    }
-    #uno-overlay .uno-bottom-dock {
-        min-width: 0 !important;
-        width: 96vw !important;
-        padding: 12px 10px 8px !important;
-    }
-    .uno-taunt-sidebar {
-        display: none !important;
+.mobile-rotate-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    z-index: 999999;
+    background: radial-gradient(circle at 50% 35%, #112240 0%, #040814 80%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.mobile-rotate-card {
+    max-width: 320px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 2px solid rgba(250, 204, 21, 0.55);
+    border-radius: 24px;
+    padding: 26px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(250, 204, 21, 0.2);
+    color: #fff;
+}
+
+.mobile-rotate-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid #facc15;
+}
+
+.mobile-rotate-svg-wrap {
+    width: 78px;
+    height: 78px;
+    margin: 4px auto 10px;
+}
+
+.mobile-rotate-svg {
+    width: 100%;
+    height: 100%;
+    animation: phoneTiltLandscape 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes phoneTiltLandscape {
+    0% { transform: rotate(0deg); }
+    30% { transform: rotate(0deg); }
+    80% { transform: rotate(-90deg); }
+    100% { transform: rotate(-90deg); }
+}
+
+.mobile-rotate-card h2 {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fde047;
+    margin: 0 0 8px;
+}
+
+.mobile-rotate-card p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    margin: 0;
+}
+
+/* Telefonda/tablette DİKEY tutulduğunda otomatik "Yan Çevir" ekranı gösterilir */
+@media screen and (max-width: 920px) and (orientation: portrait) {
+    .mobile-rotate-overlay {
+        display: flex !important;
     }
 }
 
-@media (max-width: 640px) {
+/* Mobil Yatay Mod (iPhone / Android Landscape: yükseklik <= 540px) */
+@media screen and (max-height: 540px) and (orientation: landscape) {
+    .hub-arena-layout {
+        padding: 6px max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left)) !important;
+        justify-content: space-between !important;
+    }
     .hub-top-bar {
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: center;
+        padding: 4px 10px !important;
+        min-height: 0 !important;
+    }
+    .hub-mini-logo {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .hub-p-name { font-size: 12px !important; }
+    .hub-vip-pill { padding: 5px 12px !important; font-size: 11px !important; }
+    .hub-circle-btn { width: 34px !important; height: 34px !important; }
+    .hub-circle-btn small { display: none !important; }
+
+    .hub-podium-stage {
+        margin: 0 !important;
+        gap: 4px !important;
+    }
+    .hub-fanned-cards {
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+        margin-bottom: -2px !important;
     }
     .hub-fan-card,
     .fan-uno,
-    .fan-mono {
-        width: 44vw !important;
+    .fan-mono,
+    .fan-okey,
+    .fan-chess {
+        width: 112px !important;
+        padding: 6px 6px 8px !important;
+        border-radius: 14px !important;
+        transform: none !important;
     }
-    .mono-side-panel,
+    .hub-fan-img,
+    .hub-chess-svg-art {
+        width: 64px !important;
+        height: 64px !important;
+        border-radius: 10px !important;
+        margin-bottom: 4px !important;
+    }
+    .hub-fan-title { font-size: 10.5px !important; }
+    .hub-fan-title span { font-size: 8.5px !important; }
+    .hub-fan-crown { top: -12px !important; font-size: 18px !important; }
+
+    .hub-centerpiece-banner {
+        padding: 6px 18px 8px !important;
+        border-radius: 16px !important;
+    }
+    .hub-banner-title { font-size: 20px !important; margin-bottom: 1px !important; }
+    .hub-banner-sub { font-size: 9px !important; margin-bottom: 5px !important; }
+    .hub-play-cta { padding: 6px 18px !important; font-size: 12.5px !important; }
+
+    .hub-bottom-bar {
+        padding: 2px 6px !important;
+        gap: 6px !important;
+    }
+    .hub-pill-nav {
+        padding: 4px 10px !important;
+        font-size: 10.5px !important;
+    }
+
+    /* İntro Ekranı Mobil Yatay Sığdırma */
+    .mv-intro-logo-ring { width: 72px !important; height: 72px !important; margin-bottom: 6px !important; }
+    .mv-intro-title { font-size: 28px !important; }
+    .mv-intro-sub { font-size: 10px !important; margin-bottom: 8px !important; }
+    .mv-orbit-item { transform: scale(0.72) !important; }
+    .mv-intro-tap-cta { padding: 6px 16px !important; font-size: 11px !important; margin-top: 6px !important; }
+
+    /* Oyun Lobisi (Kaydırılabilir & 2 Sütun) */
+    .menu-overlay {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        align-items: flex-start !important;
+        padding: 8px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left)) !important;
+    }
+    .lobby-container { padding: 4px 0 !important; gap: 8px !important; }
+    .profile-header-card { padding: 6px 12px !important; }
+    .lobby-logo-frame { width: 44px !important; height: 44px !important; margin-bottom: 2px !important; }
+    .lobby-game-title { font-size: 20px !important; }
+    .lobby-tagline { font-size: 10.5px !important; }
+    .okey-variant-bar { margin-top: 5px !important; padding: 3px 5px !important; }
+    .okey-var-btn { padding: 4px 10px !important; font-size: 11px !important; }
+    .lobby-menu-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+    .menu-card { padding: 9px 11px !important; }
+    .menu-card h3 { font-size: 13px !important; }
+    .menu-card p { font-size: 10.5px !important; }
+
+    /* Tüm Modallar Mobil Yatayda Kaydırılabilir */
+    .modal-box {
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 14px !important;
+    }
+
+    /* Okey & 101 Okey Oyun İçi HUD */
+    .top-bar { padding: 4px 8px !important; transform: scale(0.86); transform-origin: top center; }
+    .bot-card { transform: scale(0.78); }
+    .okey101-table-panel { top: 44px !important; left: 8px !important; width: 175px !important; max-height: 155px !important; padding: 6px 8px !important; }
+    .action-dock-container { bottom: 4px !important; }
+    .action-bar { padding: 4px 8px !important; gap: 5px !important; }
+    .action-bar .btn-action { padding: 5px 9px !important; font-size: 11px !important; }
+
+    /* UNO Oyun İçi HUD */
+    .uno-top-bar, .mono-top-bar { padding: 4px 10px !important; min-height: 34px !important; }
+    #uno-overlay .uno-bottom-dock {
+        min-width: 0 !important;
+        max-width: 94vw !important;
+        padding: 6px 10px 4px !important;
+        margin-bottom: 4px !important;
+        gap: 4px !important;
+    }
+    #uno-overlay .gui-dock-crest,
+    #monopoly-overlay .gui-dock-crest { display: none !important; }
+    #uno-overlay .uno-player-hand { padding: 8px 8px 2px !important; }
+    #uno-overlay .uno-player-hand .uno-card {
+        width: 48px !important;
+        height: 70px !important;
+    }
+    #uno-overlay .uno-player-hand .uno-oval { width: 36px !important; height: 52px !important; }
+    #uno-overlay .uno-player-hand .uno-center-val { font-size: 18px !important; }
+    .uno-taunt-sidebar { transform: scale(0.76); transform-origin: bottom right; right: 6px !important; bottom: 4px !important; }
+
+    /* Monopoly & Satranç 3D Oyun İçi HUD */
+    .mono-side-panel { display: none !important; }
     .chess-side-panel {
-        display: none !important;
+        top: 42px !important;
+        right: 6px !important;
+        width: 150px !important;
+        transform: scale(0.82);
+        transform-origin: top right;
     }
-    .okey101-table-panel {
-        width: 210px !important;
-        font-size: 10px !important;
+    .mono-floating-center-stack { bottom: 4px !important; gap: 4px !important; }
+    .mono-dock-deeds-strip { padding: 4px 6px !important; max-width: 92vw !important; }
+    .mono-mini-deed-card { width: 62px !important; }
+    .mono-bottom-dock,
+    .chess-bottom-dock {
+        padding: 6px 10px !important;
+        gap: 4px !important;
+        bottom: 4px !important;
     }
-    .action-bar {
-        flex-wrap: wrap !important;
-        gap: 5px !important;
-        padding: 6px !important;
+    .mono-dock-info { padding: 3px 8px !important; gap: 6px !important; }
+    .mv-action-pill {
+        padding: 5px 8px !important;
+        font-size: 10.5px !important;
+        border-radius: 9px !important;
     }
-    .action-bar .btn-action {
-        padding: 6px 8px !important;
-        font-size: 11px !important;
-    }
+    .gui-btn-svg { width: 14px !important; height: 14px !important; }
 }
 
 /* .hidden HER ZAMAN Bootstrap ve buton stillerini ezer */

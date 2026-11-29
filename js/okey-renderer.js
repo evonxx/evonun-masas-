@@ -3025,13 +3025,20 @@ class OkeyRenderer {
             }
         });
 
-        // Ekran Boyutu Değişimi (Pencere yeniden boyutlandırma)
-        window.addEventListener('resize', () => {
+        // Ekran Boyutu ve Mobil Yön (Orientation) Değişimi (iOS Safari gecikmeli yerleşim dahil)
+        const syncViewportSize = () => {
             const w = this.container.clientWidth || window.innerWidth;
             const h = this.container.clientHeight || window.innerHeight;
+            if (!w || !h) return;
             this.camera.aspect = w / h;
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w, h);
+        };
+        window.addEventListener('resize', syncViewportSize);
+        window.addEventListener('orientationchange', () => {
+            syncViewportSize();
+            setTimeout(syncViewportSize, 150);
+            setTimeout(syncViewportSize, 420);
         });
     }
 

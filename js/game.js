@@ -699,6 +699,9 @@ class OkeyGame {
         const completeIntro = () => {
             clearTimeout(this._introAutoTimer);
             if (introEl.classList.contains('hidden') || introEl.classList.contains('is-exiting')) return;
+            if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                screen.orientation.lock('landscape').catch(() => {});
+            }
             if (this.audio) {
                 try {
                     if (typeof this.audio.playTurnNotice === 'function') this.audio.playTurnNotice();
