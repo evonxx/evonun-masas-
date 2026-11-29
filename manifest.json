@@ -1,0 +1,23 @@
+{
+  "name": "MasaVerse 3D — VIP Masa Oyunları Kulübü",
+  "short_name": "MasaVerse 3D",
+  "description": "Okey 3D, 101 Okey, Tekno Kart (UNO), Türkiye Emlak (Monopoly) ve Satranç 3D tek uygulamada!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#040814",
+  "theme_color": "#0b1324",
+  "icons": [
+    {
+      "src": "assets/masaverse_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
