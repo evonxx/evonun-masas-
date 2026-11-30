@@ -13,6 +13,51 @@
     <link rel="icon" type="image/x-icon" href="assets/app_icon.ico">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script>
+        (function () {
+            window.mvSyncMobileViewport = function () {
+                var vw = window.innerWidth || document.documentElement.clientWidth || 800;
+                var vh = window.innerHeight || document.documentElement.clientHeight || 600;
+                var shortSide = Math.min(vw, vh);
+                var isPortraitMobile = (vh > vw && vw <= 960);
+                var isCompactMobile = (shortSide <= 580 || isPortraitMobile);
+                var root = document.documentElement;
+                root.style.setProperty('--mv-vw', vw + 'px');
+                root.style.setProperty('--mv-vh', vh + 'px');
+                root.classList.toggle('mv-forced-landscape', isPortraitMobile);
+                root.classList.toggle('mv-mobile', isCompactMobile);
+            };
+            window.mvGetLogicalSize = function () {
+                var vw = window.innerWidth || 800;
+                var vh = window.innerHeight || 600;
+                if (document.documentElement.classList.contains('mv-forced-landscape')) {
+                    return { w: vh, h: vw };
+                }
+                return { w: vw, h: vh };
+            };
+            window.mvGetCanvasNDC = function (e, dom) {
+                if (document.documentElement.classList.contains('mv-forced-landscape')) {
+                    var vw = window.innerWidth || 1;
+                    var vh = window.innerHeight || 1;
+                    var u = e.clientY / vh;
+                    var v = (vw - e.clientX) / vw;
+                    return { x: u * 2 - 1, y: -(v * 2 - 1) };
+                }
+                var rect = dom.getBoundingClientRect();
+                return {
+                    x: ((e.clientX - rect.left) / (rect.width || 1)) * 2 - 1,
+                    y: -((e.clientY - rect.top) / (rect.height || 1)) * 2 + 1
+                };
+            };
+            window.mvSyncMobileViewport();
+            window.addEventListener('resize', window.mvSyncMobileViewport);
+            window.addEventListener('orientationchange', function () {
+                window.mvSyncMobileViewport();
+                setTimeout(window.mvSyncMobileViewport, 120);
+                setTimeout(window.mvSyncMobileViewport, 380);
+            });
+        })();
+    </script>
 </head>
 <body class="in-hub-or-intro">
 
@@ -1218,6 +1263,7 @@
                 <button id="btn-mono-exit" class="btn btn-bs55 btn-outline-light btn-sm">← Lobiye Dön</button>
                 <div class="mono-title-pill">🇹🇷 TÜRKİYE EMLAK (MONOPOLY)</div>
                 <div id="mono-players-bar" class="mono-players-bar"></div>
+                <button id="btn-mono-mobile-drawer" class="btn btn-bs55 btn-info btn-sm mono-mobile-only-btn">📜 Tapular</button>
                 <button id="btn-mono-restart" class="btn btn-bs55 btn-warning btn-sm">🔄 Yeniden</button>
             </div>
 

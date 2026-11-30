@@ -737,11 +737,14 @@
                 if (this.turn !== this.myColor) return;
                 if (typeof THREE === 'undefined') return;
 
-                const rect = dom.getBoundingClientRect();
-                const mouse = new THREE.Vector2(
-                    ((e.clientX - rect.left) / rect.width) * 2 - 1,
-                    -((e.clientY - rect.top) / rect.height) * 2 + 1
-                );
+                const ndc = window.mvGetCanvasNDC ? window.mvGetCanvasNDC(e, dom) : (() => {
+                    const rect = dom.getBoundingClientRect();
+                    return {
+                        x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                        y: -((e.clientY - rect.top) / rect.height) * 2 + 1
+                    };
+                })();
+                const mouse = new THREE.Vector2(ndc.x, ndc.y);
                 const raycaster = new THREE.Raycaster();
                 raycaster.setFromCamera(mouse, this.app.renderer.camera);
 

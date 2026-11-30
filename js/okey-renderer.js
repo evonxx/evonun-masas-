@@ -105,8 +105,9 @@ class OkeyRenderer {
     }
 
     init() {
-        const width = this.container.clientWidth || window.innerWidth;
-        const height = this.container.clientHeight || window.innerHeight;
+        const initSz = window.mvGetLogicalSize ? window.mvGetLogicalSize() : { w: this.container.clientWidth || window.innerWidth, h: this.container.clientHeight || window.innerHeight };
+        const width = initSz.w || 800;
+        const height = initSz.h || 600;
 
         // 1. Sahne
         this.scene = new THREE.Scene();
@@ -2601,9 +2602,12 @@ class OkeyRenderer {
         dom.addEventListener('pointerdown', (e) => {
             if (e.button !== 0) return; // Yalnızca sol tık
 
-            const rect = dom.getBoundingClientRect();
-            this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            const ndc = window.mvGetCanvasNDC ? window.mvGetCanvasNDC(e, dom) : (() => {
+                const rect = dom.getBoundingClientRect();
+                return { x: ((e.clientX - rect.left) / rect.width) * 2 - 1, y: -((e.clientY - rect.top) / rect.height) * 2 + 1 };
+            })();
+            this.mouse.x = ndc.x;
+            this.mouse.y = ndc.y;
             this.pointerDownPos.set(e.clientX, e.clientY);
             this.hasMovedPointer = false;
             this.isDeckClickCandidate = false;
@@ -2700,9 +2704,12 @@ class OkeyRenderer {
 
         // Pointer Hareket Ediyor (Sürükleme veya Hover)
         dom.addEventListener('pointermove', (e) => {
-            const rect = dom.getBoundingClientRect();
-            this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            const ndc = window.mvGetCanvasNDC ? window.mvGetCanvasNDC(e, dom) : (() => {
+                const rect = dom.getBoundingClientRect();
+                return { x: ((e.clientX - rect.left) / rect.width) * 2 - 1, y: -((e.clientY - rect.top) / rect.height) * 2 + 1 };
+            })();
+            this.mouse.x = ndc.x;
+            this.mouse.y = ndc.y;
 
             if (this.isDragging && this.draggedMesh) {
                 const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
@@ -2795,9 +2802,9 @@ class OkeyRenderer {
 
                         // Masanın tam ortasındaki deste & gösterge alanına (yarıçap <= 4.8) mi bırakıldı?
                         const distFromCenter = Math.hypot(worldDropPos.x, worldDropPos.z);
-                        const _r = dom.getBoundingClientRect();
-                        this.mouse.x = ((e.clientX - _r.left) / _r.width) * 2 - 1;
-                        this.mouse.y = -((e.clientY - _r.top) / _r.height) * 2 + 1;
+                        const _ndc = window.mvGetCanvasNDC ? window.mvGetCanvasNDC(e, dom) : { x: 0, y: 0 };
+                        this.mouse.x = _ndc.x;
+                        this.mouse.y = _ndc.y;
                         const tp = this.getTableDropPoint();
                         const isInsideCenterZone = tp ? (Math.hypot(tp.x, tp.z) <= 6.4) : (distFromCenter <= 4.8 && worldDropPos.z < 6.8);
 
@@ -2988,9 +2995,12 @@ class OkeyRenderer {
         dom.addEventListener('dblclick', (e) => {
             if (this.engine.currentTurn !== 0 || this.engine.turnPhase !== 'DISCARD') return;
 
-            const rect = dom.getBoundingClientRect();
-            this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            const ndc = window.mvGetCanvasNDC ? window.mvGetCanvasNDC(e, dom) : (() => {
+                const rect = dom.getBoundingClientRect();
+                return { x: ((e.clientX - rect.left) / rect.width) * 2 - 1, y: -((e.clientY - rect.top) / rect.height) * 2 + 1 };
+            })();
+            this.mouse.x = ndc.x;
+            this.mouse.y = ndc.y;
             this.raycaster.setFromCamera(this.mouse, this.camera);
 
             const hits = this.raycaster.intersectObjects(this.playerRackGroup.children, true);
@@ -3025,10 +3035,12 @@ class OkeyRenderer {
             }
         });
 
-        // Ekran Boyutu ve Mobil Yön (Orientation) Değişimi (iOS Safari gecikmeli yerleşim dahil)
+        // Ekran Boyutu ve Mobil Yön (Orientation) Değişimi (Otomatik Yatay Mod dahil)
         const syncViewportSize = () => {
-            const w = this.container.clientWidth || window.innerWidth;
-            const h = this.container.clientHeight || window.innerHeight;
+            if (window.mvSyncMobileViewport) window.mvSyncMobileViewport();
+            const sz = window.mvGetLogicalSize ? window.mvGetLogicalSize() : { w: this.container.clientWidth || window.innerWidth, h: this.container.clientHeight || window.innerHeight };
+            const w = sz.w;
+            const h = sz.h;
             if (!w || !h) return;
             this.camera.aspect = w / h;
             this.camera.updateProjectionMatrix();

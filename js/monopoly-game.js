@@ -91,6 +91,13 @@ class MonopolyGame {
 
         if (btnExit) btnExit.addEventListener('click', () => this.close());
         if (btnRestart) btnRestart.addEventListener('click', () => this.startNewMatch());
+        const btnMobileDrawer = document.getElementById('btn-mono-mobile-drawer');
+        if (btnMobileDrawer) {
+            btnMobileDrawer.addEventListener('click', () => {
+                const sp = document.querySelector('#monopoly-overlay .mono-side-panel');
+                if (sp) sp.classList.toggle('is-mobile-open');
+            });
+        }
         if (btnRoll) btnRoll.addEventListener('click', () => this.humanRoll());
         if (btnBuy) btnBuy.addEventListener('click', () => this.humanBuyCurrent());
         if (btnBuildHere) btnBuildHere.addEventListener('click', () => {
