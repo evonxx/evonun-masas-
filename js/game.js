@@ -671,33 +671,15 @@ class OkeyGame {
         }
         // 3D Okey sahnesinin intro veya hub arkasında görünmesini kesin olarak engelle!
         document.body.classList.add('in-hub-or-intro');
-        // Hub katmanı intro altında hazır bekler; intro kapanırken asla 3D Okey masası görünmez!
-        if (this.hubOverlay) this.hubOverlay.classList.remove('hidden');
+        // Kullanıcı "OYUNA GİR" butonuna basmadan Hub asla açılmaz!
+        if (this.hubOverlay) this.hubOverlay.classList.add('hidden');
         if (this.lobbyOverlay) this.lobbyOverlay.classList.add('hidden');
         if (this.uiOverlay) this.uiOverlay.classList.add('hidden');
 
-        introEl.classList.remove('hidden', 'is-exiting');
-        const fillEl = document.getElementById('mv-intro-bar-fill');
-        const hintEl = document.getElementById('mv-intro-hint');
-        const tapCta = document.getElementById('mv-intro-tap-cta');
-        if (hintEl) hintEl.classList.remove('hidden');
-        if (tapCta) tapCta.classList.add('hidden');
-        if (fillEl) {
-            fillEl.style.transition = 'none';
-            fillEl.style.width = '0%';
-            void fillEl.offsetWidth;
-            fillEl.style.transition = 'width 2.0s cubic-bezier(0.22, 1, 0.36, 1)';
-            fillEl.style.width = '100%';
-        }
-
         clearTimeout(this._introAutoTimer);
-        this._introAutoTimer = setTimeout(() => {
-            if (hintEl) hintEl.classList.add('hidden');
-            if (tapCta) tapCta.classList.remove('hidden');
-        }, 1950);
+        introEl.classList.remove('hidden', 'is-exiting');
 
         const completeIntro = () => {
-            clearTimeout(this._introAutoTimer);
             if (introEl.classList.contains('hidden') || introEl.classList.contains('is-exiting')) return;
             if (screen.orientation && typeof screen.orientation.lock === 'function') {
                 screen.orientation.lock('landscape').catch(() => {});
@@ -708,23 +690,27 @@ class OkeyGame {
                     if (typeof this.audio.startMenuMusic === 'function') this.audio.startMenuMusic();
                 } catch (e) {}
             }
-            // Hub zaten hemen altta hazır olduğu için doğrudan pürüzsüzce Hub'a erir (Okey masası hiç görünmez!)
             this.updateLobbyUI();
             if (this.hubOverlay) this.hubOverlay.classList.remove('hidden');
             introEl.classList.add('is-exiting');
             setTimeout(() => {
                 introEl.classList.add('hidden');
                 introEl.classList.remove('is-exiting');
-            }, 520);
+            }, 420);
         };
 
         if (!this._introBound) {
             this._introBound = true;
-            const skipBtn = document.getElementById('btn-skip-intro');
-            if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); completeIntro(); });
-            introEl.addEventListener('click', () => completeIntro());
+            const enterBtn = document.getElementById('btn-intro-enter');
+            if (enterBtn) {
+                enterBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    completeIntro();
+                });
+            }
             window.addEventListener('keydown', (e) => {
-                if (!introEl.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+                if (!introEl.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
                     completeIntro();
                 }
             });

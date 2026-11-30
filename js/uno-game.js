@@ -101,8 +101,11 @@ class UnoGame {
                 ? ['Oof yaktın bizi! 😤', 'İnsaf be usta! 😩', 'Bunun intikamı acı olacak! 👀', 'Çekiyoruz bakalım... 😒']
                 : ['Dur bakalım, son gülen iyi güler! 😏', 'Elimde sürprizler var! 😎', 'Bize sökmez komşu! 🔥'];
             const pick = replies[Math.floor(Math.random() * replies.length)];
-            setTimeout(() => {
-                if (!this.gameOver) this.showTauntBubble(targetSeat, pick, true);
+            const sid = this._sessionId;
+            if (this._replyTimer) clearTimeout(this._replyTimer);
+            this._replyTimer = setTimeout(() => {
+                this._replyTimer = null;
+                if (this.isActive && !this.gameOver && sid === this._sessionId) this.showTauntBubble(targetSeat, pick, true);
             }, 650);
         }
     }
@@ -176,7 +179,32 @@ class UnoGame {
     }
 
     close() {
+        this._sessionId = (this._sessionId || 0) + 1;
+        this.isActive = false;
+        this.gameOver = true;
+        this.isBusy = false;
         this.stopTurnTimer();
+        if (this._botTimer) {
+            clearTimeout(this._botTimer);
+            this._botTimer = null;
+        }
+        if (this._tauntGlowTimer) {
+            clearTimeout(this._tauntGlowTimer);
+            this._tauntGlowTimer = null;
+        }
+        if (this._replyTimer) {
+            clearTimeout(this._replyTimer);
+            this._replyTimer = null;
+        }
+        if (this._bubbleTimers) {
+            Object.values(this._bubbleTimers).forEach(t => clearTimeout(t));
+            this._bubbleTimers = {};
+        }
+        if (this.app && this.app.renderer && typeof this.app.renderer.stopBotThink === 'function') {
+            for (let i = 1; i <= 3; i++) this.app.renderer.stopBotThink(i);
+        }
+        const colorModal = document.getElementById('uno-color-modal');
+        if (colorModal) colorModal.classList.add('hidden');
         if (this.overlay) this.overlay.classList.add('hidden');
         if (this.app && this.app.renderer) {
             this.app.renderer.setTableMode('okey');
@@ -232,6 +260,9 @@ class UnoGame {
         this.stopTurnTimer();
         this.deck = this.buildDeck();
         this.discardPile = [];
+        this._sessionId = (this._sessionId || 0) + 1;
+        if (this._botTimer) { clearTimeout(this._botTimer); this._botTimer = null; }
+        this.isActive = true;
         this.direction = 1;
         this.pendingPenalty = 0;
         this.gameOver = false;
@@ -468,7 +499,7 @@ class UnoGame {
             this.broadcastOnlineState();
         }
 
-        if (this.gameOver) return;
+        if (!this.isActive || this.gameOver) return;
         const activeP = this.players[this.currentTurn];
         if (this.currentTurn === 0) {
             if (this.app && this.app.audio) this.app.audio.playTurnNotice();
@@ -478,7 +509,14 @@ class UnoGame {
             if (this.app && this.app.renderer) {
                 this.app.renderer.animateBotThink(this.currentTurn);
             }
-            setTimeout(() => this.runBotTurn(this.currentTurn), 2100);
+            const sid = this._sessionId;
+            const turnSeat = this.currentTurn;
+            if (this._botTimer) clearTimeout(this._botTimer);
+            this._botTimer = setTimeout(() => {
+                this._botTimer = null;
+                if (!this.isActive || this.gameOver || sid !== this._sessionId) return;
+                this.runBotTurn(turnSeat);
+            }, 2100);
         } else {
             // Online uzak insan oyuncunun hamlesi bekleniyor
             this.isBusy = false;
@@ -486,7 +524,7 @@ class UnoGame {
     }
 
     runBotTurn(botIdx) {
-        if (this.gameOver || this.currentTurn !== botIdx) {
+        if (!this.isActive || this.gameOver || this.currentTurn !== botIdx) {
             this.isBusy = false;
             return;
         }

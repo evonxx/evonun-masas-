@@ -229,8 +229,14 @@ class MonopolyGame {
     }
 
     close() {
+        this._sessionId = (this._sessionId || 0) + 1;
+        this.gameOver = true;
+        this.isBusy = false;
         this._closeInteractiveCardModal();
         this._stopHumanTurnTimer();
+        if (this._botCardFlipTimer) { clearTimeout(this._botCardFlipTimer); this._botCardFlipTimer = null; }
+        if (this._botCardAutoDoneTimer) { clearTimeout(this._botCardAutoDoneTimer); this._botCardAutoDoneTimer = null; }
+        if (this._botActionTimer) { clearTimeout(this._botActionTimer); this._botActionTimer = null; }
         this.closeDeedInspectHold();
         this.closeTradeModal();
         this.closeIncomingOfferModal();
@@ -1231,11 +1237,16 @@ class MonopolyGame {
             this.broadcastOnlineState();
 
             if (!this.gameOver && !p.isHuman && !p.bankrupt) {
-                setTimeout(() => this.botPostMove(pIdx), 1350);
+                const sid = this._sessionId || 0;
+                this._botActionTimer = setTimeout(() => {
+                    if (this.gameOver || sid !== (this._sessionId || 0)) return;
+                    this.botPostMove(pIdx);
+                }, 1350);
             } else if (shouldAutoEndHuman) {
                 this._stopHumanTurnTimer();
-                setTimeout(() => {
-                    if (!this.gameOver && this.currentTurn === pIdx) {
+                const sid = this._sessionId || 0;
+                this._botActionTimer = setTimeout(() => {
+                    if (!this.gameOver && sid === (this._sessionId || 0) && this.currentTurn === pIdx) {
                         this.isBusy = false;
                         this.advanceTurn();
                     }
@@ -1764,7 +1775,9 @@ class MonopolyGame {
                 this.isBusy = true;
                 this.render();
                 this.broadcastOnlineState();
-                setTimeout(() => {
+                const sid = this._sessionId || 0;
+                this._botActionTimer = setTimeout(() => {
+                    if (this.gameOver || sid !== (this._sessionId || 0)) return;
                     this.isBusy = false;
                     this.advanceTurn();
                 }, 1450);
@@ -1778,7 +1791,9 @@ class MonopolyGame {
         if (this.gameOver) return;
         if (nextP && !nextP.isHuman) {
             this.isBusy = true;
-            setTimeout(() => {
+            const sid = this._sessionId || 0;
+            this._botActionTimer = setTimeout(() => {
+                if (this.gameOver || sid !== (this._sessionId || 0)) return;
                 this.isBusy = false;
                 this.rollDiceForPlayer(this.currentTurn);
             }, 1400);

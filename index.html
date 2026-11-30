@@ -64,56 +64,35 @@
     <!-- 3D WebGL Canvas Alanı -->
     <div id="game-canvas-container"></div>
 
-    <!-- 0. SİNEMATİK ANİMASYONLU GİRİŞ İNTROSU (OYUN İLK AÇILDIĞINDA) -->
-    <div id="mv-intro-overlay" class="mv-intro-overlay">
-        <div class="mv-intro-rays"></div>
-        <div class="mv-intro-grid-glow"></div>
+    <!-- 0. YENİ VIP AÇILIŞ İNTROSU (BASMADAN MENÜYE GEÇMEZ) -->
+    <div id="mv-intro-overlay" class="mv-intro-overlay mv-intro-v2">
+        <div class="mv-intro-v2-bg"></div>
+        <div class="mv-intro-v2-spotlight"></div>
 
-        <!-- Yörüngede Süzülen 4 Oyun Sembolü (Okey, UNO, Monopoly, Satranç 3D) -->
-        <div class="mv-intro-orbit">
-            <div class="mv-orbit-item orb-okey">
-                <div class="mv-mini-tile"><span>13</span><i>★</i></div>
-                <small>OKEY 3D</small>
+        <div class="mv-intro-v2-card">
+            <div class="mv-intro-v2-badge">✦ FURKAN YASİN YANILMAZ SUNAR ✦</div>
+
+            <div class="mv-intro-v2-logo-wrap">
+                <div class="mv-intro-v2-ring"></div>
+                <img src="assets/masaverse_logo.png" alt="MasaVerse 3D" class="mv-intro-v2-logo">
             </div>
-            <div class="mv-orbit-item orb-uno">
-                <div class="mv-mini-uno"><span>+4</span></div>
-                <small>TEKNO KART</small>
+
+            <h1 class="mv-intro-v2-title">MASAVERSE <span>3D</span></h1>
+            <p class="mv-intro-v2-sub">VIP 3D MASA OYUNLARI KULÜBÜ</p>
+
+            <div class="mv-intro-v2-games">
+                <span class="mv-ig-pill ig-okey">OKEY &amp; 101</span>
+                <span class="mv-ig-pill ig-uno">TEKNO KART</span>
+                <span class="mv-ig-pill ig-mono">TÜRKİYE EMLAK</span>
+                <span class="mv-ig-pill ig-chess">SATRANÇ 3D</span>
             </div>
-            <div class="mv-orbit-item orb-mono">
-                <div class="mv-mini-mono"><span>🎲</span></div>
-                <small>TÜRKİYE EMLAK</small>
-            </div>
-            <div class="mv-orbit-item orb-chess">
-                <div class="mv-mini-chess">
-                    <svg viewBox="0 0 40 40" fill="none">
-                        <path d="M20 5 V12 M16.5 8.5 H23.5" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M13 16 C13 12, 27 12, 27 16 L24 23 L26 32 H14 L16 23 Z" fill="#f59e0b" stroke="#fffbeb" stroke-width="1.5" stroke-linejoin="round"/>
-                        <rect x="11" y="32" width="18" height="4" rx="1.6" fill="#fde047"/>
-                    </svg>
-                </div>
-                <small>SATRANÇ 3D</small>
-            </div>
+
+            <button type="button" id="btn-intro-enter" class="mv-intro-v2-enter-btn">
+                <span class="mv-enter-play">▶</span>
+                <span>OYUNA GİR</span>
+            </button>
+            <div class="mv-intro-v2-note">Başlamak için butona dokun veya tıkla</div>
         </div>
-
-        <div class="mv-intro-center">
-            <div class="mv-intro-logo-ring">
-                <div class="mv-intro-shockwave"></div>
-                <img src="assets/masaverse_logo.png" alt="MasaVerse 3D" class="mv-intro-logo">
-            </div>
-            <div class="mv-intro-kicker">✦ FURKAN YASİN YANILMAZ SUNAR ✦</div>
-            <h1 class="mv-intro-title">MASAVERSE <span>3D</span></h1>
-            <p class="mv-intro-sub">VIP 3D MASA OYUNLARI KULÜBÜ • OKEY • 101 • UNO • MONOPOLY • SATRANÇ 3D</p>
-
-            <div class="mv-intro-progress-wrap">
-                <div class="mv-intro-progress-track">
-                    <div id="mv-intro-bar-fill" class="mv-intro-progress-fill"></div>
-                </div>
-                <div id="mv-intro-hint" class="mv-intro-hint">3D Salonlar Hazırlanıyor...</div>
-                <div id="mv-intro-tap-cta" class="mv-intro-tap-cta hidden">✦ DEVAM ETMEK İÇİN EKRANA TIKLA ✦</div>
-            </div>
-        </div>
-
-        <button id="btn-skip-intro" class="mv-intro-skip-btn">İntroyu Geç ›</button>
     </div>
 
     <!-- 1. CANLI OYUN SEÇİM EKRANI (MASAVERSE 3D ARENA HUB — İLK AÇILIŞ EKRANI) -->
