@@ -345,6 +345,7 @@ class OkeyGame {
 
         // MasaVerse 3D Giriş İntrosu, Oyun Hub'ı, UNO ve Türkiye Monopoly Başlat
         this.initIntroAndHub();
+        this.initMobileModalClose();
 
         // Sağ Tık / İncele (Inspect Element) & DOM Değiştirme Korumasını Başlat
         this.initDOMProtection();
@@ -420,6 +421,40 @@ class OkeyGame {
                 this.showIntro();
             }
         }
+    }
+
+    initMobileModalClose() {
+        const pairs = {
+            'table-select-modal': 'btn-close-tables',
+            'rewards-modal': 'btn-close-rewards',
+            'settings-modal': 'btn-close-settings',
+            'online-modal': 'btn-close-online',
+            'leaderboard-modal': 'btn-close-leaderboard',
+            'listings-modal': 'btn-close-listings',
+            'uno-theme-modal': 'btn-close-uno-theme',
+            'rules-modal': 'btn-close-rules',
+            'credits-modal': 'btn-close-credits',
+            'chess-style-modal': 'btn-close-chess-style',
+            'mono-trade-modal': 'btn-mono-trade-close',
+            'mono-bank-modal': 'btn-mono-bank-close'
+        };
+        Object.keys(pairs).forEach((modalId) => {
+            const modal = document.getElementById(modalId);
+            const closer = document.getElementById(pairs[modalId]);
+            if (!modal || !closer) return;
+            const box = modal.querySelector('.modal-box');
+            if (!box || box.querySelector('.mv-modal-x')) return;
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.className = 'mv-modal-x';
+            x.setAttribute('aria-label', 'Kapat');
+            x.textContent = '\u2715';
+            x.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closer.click();
+            });
+            box.insertBefore(x, box.firstChild);
+        });
     }
 
     initIntroAndHub() {
@@ -678,6 +713,7 @@ class OkeyGame {
 
         clearTimeout(this._introAutoTimer);
         introEl.classList.remove('hidden', 'is-exiting');
+        if (window.MVIntro3D) { try { window.MVIntro3D.start(); } catch (e) {} }
 
         const completeIntro = () => {
             if (introEl.classList.contains('hidden') || introEl.classList.contains('is-exiting')) return;
@@ -696,6 +732,7 @@ class OkeyGame {
             setTimeout(() => {
                 introEl.classList.add('hidden');
                 introEl.classList.remove('is-exiting');
+                if (window.MVIntro3D) { try { window.MVIntro3D.stop(); } catch (e) {} }
             }, 420);
         };
 

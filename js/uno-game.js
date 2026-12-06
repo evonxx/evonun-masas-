@@ -36,6 +36,14 @@ class UnoGame {
         const deckEl = document.getElementById('uno-draw-pile');
 
         if (btnExit) btnExit.addEventListener('click', () => this.close());
+        const btnTauntToggle = document.getElementById('btn-uno-taunt-toggle');
+        const tauntBarEl = document.getElementById('uno-taunt-bar');
+        if (btnTauntToggle && tauntBarEl) {
+            btnTauntToggle.addEventListener('click', () => tauntBarEl.classList.toggle('is-mobile-open'));
+            tauntBarEl.querySelectorAll('[data-uno-taunt]').forEach(b => {
+                b.addEventListener('click', () => tauntBarEl.classList.remove('is-mobile-open'));
+            });
+        }
         if (btnRestart) btnRestart.addEventListener('click', () => this.startNewMatch());
         if (btnDraw) btnDraw.addEventListener('click', () => this.humanDraw());
         if (deckEl) deckEl.addEventListener('click', () => this.humanDraw());

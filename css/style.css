@@ -9264,3 +9264,248 @@ html.mv-mobile .mv-intro-v2-note { font-size: 9px !important; margin-top: 5px !i
 .btn-admin-action.hidden {
     display: none !important;
 }
+
+/* ===================================================
+   v16 — 3D SİNEMATİK İNTRO + TAM MOBİL UYUM (SON KATMAN)
+   =================================================== */
+.mv-intro-3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    display: block;
+}
+.mv-intro-v2-bg { z-index: 0; }
+.mv-intro-v2-spotlight { z-index: 1; }
+.mv-intro-v2-card {
+    z-index: 6 !important;
+    background: linear-gradient(165deg, rgba(10, 20, 30, 0.66), rgba(4, 9, 15, 0.78)) !important;
+    backdrop-filter: blur(7px) !important;
+    animation: introCardRise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) 0.9s both;
+}
+@keyframes introCardRise {
+    from { opacity: 0; transform: translateY(26px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.mv-modal-x { display: none; }
+.uno-mobile-only-btn { display: none !important; }
+
+/* ---------- TÜM MODALLAR: telefonda kompakt + kaydırılabilir + sabit ✕ ---------- */
+html.mv-mobile .mv-modal-x {
+    display: flex !important;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 30px;
+    height: 30px;
+    margin: -2px 0 -28px auto;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(220, 38, 38, 0.95);
+    border: 1.5px solid #fff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+html.mv-mobile .modal-backdrop {
+    padding: 4px !important;
+}
+html.mv-mobile .modal-box,
+html.mv-mobile .modal-wide {
+    width: 96% !important;
+    max-width: 700px !important;
+    max-height: calc(100% - 4px) !important;
+    padding: 8px 12px 10px !important;
+    border-radius: 14px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y !important;
+}
+html.mv-mobile .modal-box::before,
+html.mv-mobile .online-corner { display: none !important; }
+html.mv-mobile .modal-box .win-title,
+html.mv-mobile .modal-box h2 {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    margin: 0 34px 5px 0 !important;
+    text-align: center !important;
+    letter-spacing: 0.3px !important;
+}
+html.mv-mobile .modal-box > .modal-subtitle,
+html.mv-mobile .modal-box .modal-subtitle,
+html.mv-mobile .online-subtitle,
+html.mv-mobile .online-modal-header .online-hero-pill { display: none !important; }
+html.mv-mobile .modal-box button.btn-modal-primary,
+html.mv-mobile .modal-box button.btn-modal-secondary {
+    width: 100% !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+    margin-top: 8px !important;
+    border-radius: 10px !important;
+}
+html.mv-mobile .modal-actions-row { gap: 6px !important; }
+html.mv-mobile .modal-actions-row button { margin-top: 4px !important; }
+
+html.mv-mobile .table-selection-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin: 4px 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+html.mv-mobile .table-card { padding: 7px 8px !important; border-radius: 11px !important; min-height: 0 !important; }
+html.mv-mobile .table-icon-header { margin-bottom: 3px !important; }
+html.mv-mobile .table-icon { width: 30px !important; height: 30px !important; }
+html.mv-mobile .table-icon .okey-svg, html.mv-mobile .table-icon svg { width: 22px !important; height: 22px !important; }
+html.mv-mobile .table-title { font-size: 11.5px !important; }
+html.mv-mobile .table-desc { display: none !important; }
+html.mv-mobile .table-stats-row { padding: 2px 0 !important; font-size: 9.5px !important; }
+html.mv-mobile .table-stat-label, html.mv-mobile .table-stat-val-coins, html.mv-mobile .table-stat-val-pot { font-size: 9.5px !important; }
+html.mv-mobile .table-card button { padding: 5px 8px !important; font-size: 10.5px !important; margin-top: 4px !important; }
+
+html.mv-mobile .rewards-catalog-grid,
+html.mv-mobile .rack-catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important;
+    gap: 6px !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+html.mv-mobile .reward-card, html.mv-mobile .rack-card { padding: 7px 8px !important; border-radius: 11px !important; }
+html.mv-mobile .reward-desc, html.mv-mobile .reward-buff { font-size: 9px !important; }
+html.mv-mobile .reward-name { font-size: 11px !important; }
+html.mv-mobile .lucky-box-section { padding: 7px 10px !important; margin: 4px 0 !important; gap: 8px !important; flex-wrap: nowrap !important; }
+html.mv-mobile .lucky-box-desc h4 { font-size: 12px !important; margin: 0 !important; }
+html.mv-mobile .lucky-box-desc p { font-size: 9.5px !important; margin: 0 !important; }
+html.mv-mobile .btn-open-box { padding: 6px 10px !important; font-size: 11px !important; white-space: nowrap !important; }
+html.mv-mobile .section-divider { margin: 6px 0 !important; font-size: 10px !important; }
+
+html.mv-mobile .setting-item { padding: 6px 10px !important; gap: 8px !important; }
+html.mv-mobile .setting-title { font-size: 11.5px !important; }
+html.mv-mobile .setting-desc { font-size: 9.5px !important; }
+
+html.mv-mobile .rules-content { max-height: none !important; overflow: visible !important; font-size: 11px !important; line-height: 1.45 !important; }
+html.mv-mobile #rules-modal .modal-box > img,
+html.mv-mobile #rules-modal .rules-logo { width: 34px !important; height: 34px !important; }
+
+html.mv-mobile .credits-details-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+html.mv-mobile .credit-detail-item { padding: 6px 8px !important; }
+html.mv-mobile .credit-detail-val { font-size: 11px !important; }
+
+html.mv-mobile .win-modal-box { padding: 8px 12px !important; }
+html.mv-mobile .win-modal-header { gap: 8px !important; margin-bottom: 4px !important; }
+html.mv-mobile .win-avatar-glow-ring { transform: scale(0.6) !important; margin: -10px !important; }
+html.mv-mobile .win-desc { font-size: 10.5px !important; }
+html.mv-mobile .win-hand-details { padding: 6px 8px !important; }
+html.mv-mobile .rack-tile { width: 22px !important; height: 32px !important; }
+html.mv-mobile .rack-tile-num { font-size: 14px !important; }
+
+html.mv-mobile .chess-style-card { padding: 6px 4px !important; gap: 3px !important; }
+html.mv-mobile .chess-style-card strong { font-size: 10.5px !important; }
+html.mv-mobile .chess-style-card span { font-size: 9px !important; }
+html.mv-mobile .chess-board-swatch { width: 40px !important; height: 30px !important; }
+html.mv-mobile .chess-piece-preview-svg { width: 36px !important; height: 36px !important; }
+html.mv-mobile .chess-diff-btn { padding: 6px 8px !important; font-size: 11px !important; }
+
+/* ---------- OKEY 3D & 101 OKEY ---------- */
+html.mv-mobile #ui-overlay .brand-title { display: none !important; }
+html.mv-mobile #ui-overlay .center-status-box { display: flex !important; flex-shrink: 1 !important; min-width: 0 !important; }
+html.mv-mobile #ui-overlay #turn-badge { max-width: 110px !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+html.mv-mobile .action-dock-container {
+    left: auto !important;
+    transform: none !important;
+    bottom: 3px !important;
+    width: auto !important;
+    max-width: 98% !important;
+    margin: 0 auto 3px !important;
+}
+html.mv-mobile .action-bar {
+    padding: 3px 5px !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    scrollbar-width: none;
+}
+html.mv-mobile .action-bar::-webkit-scrollbar { display: none; }
+html.mv-mobile .action-bar .btn-action {
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+html.mv-mobile .action-bar .btn-action svg,
+html.mv-mobile .action-bar .btn-action .okey-svg { width: 12px !important; height: 12px !important; }
+html.mv-mobile .okey101-table-panel {
+    top: auto !important;
+    bottom: 50px !important;
+    left: 6px !important;
+    width: 142px !important;
+    max-height: 92px !important;
+    overflow-y: auto !important;
+    padding: 4px 6px !important;
+    font-size: 8.5px !important;
+    z-index: 30 !important;
+}
+
+/* ---------- UNO: Laf çubuğu açılır düğme, kompakt dock ---------- */
+html.mv-mobile .uno-mobile-only-btn {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 2px 8px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+}
+html.mv-mobile #uno-overlay .uno-taunt-sidebar { display: none !important; }
+html.mv-mobile #uno-overlay .uno-taunt-sidebar.is-mobile-open {
+    display: flex !important;
+    position: fixed !important;
+    top: 40px !important;
+    right: 6px !important;
+    bottom: auto !important;
+    width: 118px !important;
+    z-index: 90 !important;
+    background: rgba(8, 13, 23, 0.96) !important;
+    border: 1.5px solid #38bdf8 !important;
+    border-radius: 12px !important;
+}
+html.mv-mobile #uno-overlay .uno-bottom-dock { max-width: 74% !important; }
+html.mv-mobile #uno-overlay .uno-status-log { max-width: 170px !important; }
+html.mv-mobile #uno-overlay .uno-bot-seat { transform: scale(0.7) !important; }
+
+/* ---------- Üst barlar: geri butonu asla kesilmesin ---------- */
+html.mv-mobile .uno-top-bar,
+html.mv-mobile .mono-top-bar,
+html.mv-mobile .chess-top-bar {
+    height: auto !important;
+    min-height: 34px !important;
+    align-items: center !important;
+    padding: 3px 8px !important;
+    overflow-y: hidden !important;
+}
+html.mv-mobile .uno-top-bar .btn,
+html.mv-mobile .mono-top-bar .btn,
+html.mv-mobile .chess-top-bar .btn {
+    padding: 3px 9px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+html.mv-mobile .uno-top-bar .uno-title-pill { display: none !important; }
+html.mv-mobile .uno-top-bar .uno-hud-badges { margin-left: auto !important; }
+
+/* ---------- Mobil intro: kart küçük, 3D sahne ortada büyük ---------- */
+html.mv-mobile .mv-intro-v2-card { padding: 10px 20px 8px !important; max-width: 360px !important; }
+html.mv-mobile .mv-intro-v2-games { display: none !important; }
+html.mv-mobile .mv-intro-v2-note { display: none !important; }
+html.mv-mobile .mv-intro-v2-sub { margin: 2px 0 8px !important; }
